@@ -52,7 +52,7 @@ linear-gradient(180deg,#34513F,#4A6D58 18%,#3E5F4B 45%,#4A6D58 75%,#34513F)}
 .cover .art{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .ct{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);top:37.87%;text-align:center}
 .ct .k{font:500 calc(var(--u)*11) Jost,system-ui,sans-serif;letter-spacing:.34em;padding-left:.34em;color:var(--gold-l)}
-.ct .nm{font:400 calc(var(--u)*96)/1.05 'Great Vibes',cursive;margin-top:calc(var(--u)*22)}
+.ct .nm{font:400 calc(var(--u)*96)/1.05 'Great Vibes',cursive;padding:.3em .45em .12em;margin:calc(var(--u)*22 - .3em) -.45em -.12em}
 .ct .ln{font:500 calc(var(--u)*13) Jost,system-ui,sans-serif;letter-spacing:.55em;padding-left:.55em;color:var(--gold-l);margin-top:calc(var(--u)*2)}
 .ct .dv{display:block;margin:calc(var(--u)*4) auto calc(var(--u)*14);width:calc(var(--u)*104);height:calc(var(--u)*14)}
 .ct .d1{font:500 calc(var(--u)*12) Jost,system-ui,sans-serif;letter-spacing:.16em;color:var(--text);white-space:nowrap}
@@ -60,10 +60,13 @@ linear-gradient(180deg,#34513F,#4A6D58 18%,#3E5F4B 45%,#4A6D58 75%,#34513F)}
 .ct .d3{font:italic 400 calc(var(--u)*19) 'Cormorant Garamond',Georgia,serif;color:var(--soft);margin-top:calc(var(--u)*12)}
 
 /* ---------- Sections ---------- */
-section{padding:34px 26px}
+section{position:relative;z-index:1;padding:34px 26px}
+.side{position:absolute;z-index:0;width:150px;height:auto;pointer-events:none;opacity:.95;filter:drop-shadow(0 4px 8px rgba(20,40,28,.3))}
+.side.r{right:-78px}
+.side.l{left:-78px;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
 .dv{display:block;margin:0 auto}
 .kicker{font:500 .7rem Jost,sans-serif;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--gold-l)}
-.script{font:400 3.1rem/1.15 'Great Vibes',cursive;margin:0 0 6px}
+.script{font:400 3.1rem/1.15 'Great Vibes',cursive;padding:.3em .45em .12em;margin:-.3em -.45em calc(6px - .12em)}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 .tbd{display:inline-block;border:1px dashed var(--blush);color:var(--blush);border-radius:6px;padding:0 7px;font:500 .78rem/1.7 Jost,sans-serif;letter-spacing:.06em;font-style:normal;text-transform:none}
 
@@ -78,16 +81,38 @@ section{padding:34px 26px}
 .inv .l1{font:italic 400 1.2rem/1.5 'Cormorant Garamond',Georgia,serif;color:var(--soft)}
 .inv .hosts{font:500 .86rem Jost,sans-serif;letter-spacing:.26em;padding-left:.26em;text-transform:uppercase;color:var(--gold-l);margin:14px 0 10px}
 .inv .l2{font:400 1.2rem/1.5 'Cormorant Garamond',Georgia,serif;color:var(--text)}
-.inv .nm{font:400 4.2rem/1.1 'Great Vibes',cursive;margin:8px 0 0}
+.inv .nm{font:400 4.2rem/1.1 'Great Vibes',cursive;padding:.3em .45em .12em;margin:calc(8px - .3em) -.45em -.12em}
 .inv .ln2{font:500 .9rem Jost,sans-serif;letter-spacing:.55em;padding-left:.55em;color:var(--gold-l);margin:2px 0 4px}
 .inv .l3{font:italic 400 1.12rem/1.55 'Cormorant Garamond',Georgia,serif;color:var(--soft);margin-top:12px}
 
 /* arched photo frame */
-.arch{position:relative;width:78%;max-width:320px;margin:0 auto;padding:7px;border:1px solid var(--gold);border-radius:999px 999px 14px 14px}
-.arch .in{position:relative;padding-top:128%;border-radius:999px 999px 9px 9px;overflow:hidden;background:var(--fleck) 0 0/240px 240px,radial-gradient(ellipse at 50% 40%,#5A7F69,#34513F 85%)}
-.arch img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.arch .ph{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 18px;font:italic 400 1.15rem/1.4 'Cormorant Garamond',Georgia,serif;color:var(--soft)}
-.arch .ph .tbd{margin-top:8px}
+.pframe{position:relative;width:84%;max-width:340px;margin:6px auto 10px}
+.pframe::before{content:"";display:block;padding-top:140%}
+.pframe .in{position:absolute;left:14.7%;right:14.7%;top:10.5%;bottom:10.5%;border-radius:999px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#FBF6EC,#EFE5D2 90%)}
+.pframe .in img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.pframe .pf{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pfl{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(20,40,28,.3))}
+.pfl.tl{width:62%;left:-17%;top:-7%;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.pfl.br{width:60%;right:-17%;bottom:-5%;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.pframe .ph{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);padding:0 14%;font:italic 400 1.2rem/1.4 'Cormorant Garamond',Georgia,serif;color:#3E5A48}
+.pframe .ph .tbd{margin-top:8px;background:rgba(232,183,192,.25);color:#A8405F;border-color:#C9788C}
+.pline{display:block;width:200px;height:auto;margin:0 auto 22px}
+.arbor{position:relative;margin:14px auto 0;max-width:460px}
+.arbor .crown{position:absolute;left:0;top:0;width:100%;height:auto;z-index:2;pointer-events:none}
+.acap{margin:8% 8% 0;padding-top:42%;border-radius:999px 999px 0 0;background:#FBF6EC}
+.abody{position:relative;margin:0 5%;padding:2% 3.333% 30%;background:linear-gradient(90deg,#9C7A35,#F3E0A6 1.6%,#C9A24F 3.333%,#FBF6EC 3.333%,#FBF6EC 96.667%,#C9A24F 96.667%,#F3E0A6 98.4%,#9C7A35)}
+.abody .det{margin:0;padding:0 7%}
+.arbor .kicker{color:#8A6A28;text-shadow:none}
+.arbor .det .v{color:#1B2E23;text-shadow:none}
+.arbor .det .v small{color:#4B6555}
+.arbor .det .it{border-bottom-color:rgba(156,122,53,.3)}
+.arbor .ghost{color:#1B2E23;background:rgba(255,255,255,.6);border-color:#B8913F}
+.arbor .tbd{background:rgba(232,183,192,.25);color:#A8405F;border-color:#C9788C;text-shadow:none}
+.abq{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(20,40,28,.3))}
+.abq.tl{width:40%;left:-9%;top:-3%;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.abq.tr{width:40%;right:-9%;top:-3%}
+.abq.bl{width:44%;left:-12%;bottom:-6%}
+.abq.br{width:44%;right:-12%;bottom:-6%;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
 .gal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
 .gal div{position:relative;width:calc(50% - 5px);padding-top:62%;border:1px solid rgba(201,162,79,.6);border-radius:10px;overflow:hidden}
 .gal img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
@@ -147,7 +172,7 @@ footer .heart{color:#d8112b;font-style:normal}
 .letter{position:absolute;left:8%;width:84%;top:7%;z-index:1;visibility:hidden;background:var(--ivory);padding:2.2%;box-shadow:0 2px 14px rgba(0,0,0,.35);will-change:transform}
 .lc{position:relative;aspect-ratio:1500/844;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--fleck) 0 0/160px 160px,radial-gradient(ellipse at 50% 45%,#5A7F69,#34513F 85%);border:1px solid rgba(201,162,79,.7)}
 .lc .k{font:500 min(2.2vw,10px) Jost,sans-serif;letter-spacing:.34em;padding-left:.34em;color:var(--gold-l)}
-.lc .nm{font:400 min(13vw,64px)/1.05 'Great Vibes',cursive}
+.lc .nm{font:400 min(13vw,64px)/1.05 'Great Vibes',cursive;padding:.3em .45em .12em;margin:-.3em -.45em -.12em}
 .lc .dv{width:min(17vw,84px);height:auto;margin-top:2px}
 .flapwrap{position:absolute;left:0;top:0;width:100%;height:56.5%;z-index:3;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .fs{position:absolute;left:0;width:100%;height:calc(var(--sh) + .7px);transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
@@ -218,12 +243,16 @@ box-shadow:inset 0 0 0 4px rgba(120,88,30,.55),inset 0 0 0 5px rgba(255,240,200,
     linear-gradient(180deg,#4A6D58,#4A6D58 18%,#3E5F4B 50%,#4A6D58 82%,#34513F)}
   .cover{--h:max(520px,min(56.25vw,92vh));height:var(--h);padding-top:0;background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(120,160,135,.35),rgba(120,160,135,0) 100%)}
   .cover .art{display:none}
+  .cover{overflow:visible;z-index:2}
   .cover .cn{display:block;position:absolute;height:auto;filter:drop-shadow(0 6px 10px rgba(20,40,28,.3))}
   .cover .tr{width:calc(var(--h)*.672);right:calc(var(--h)*-.13);top:calc(var(--h)*-.08)}
-  .cover .bl{width:calc(var(--h)*.667);left:calc(var(--h)*-.13);bottom:calc(var(--h)*-.034)}
+  .cover .bl{width:calc(var(--h)*.667);left:calc(var(--h)*-.13);bottom:calc(var(--h)*-.12)}
   .cover .glow{display:block;position:absolute;left:50%;top:50%;width:calc(var(--h)*1.1);height:calc(var(--h)*.7);margin:calc(var(--h)*-.35) 0 0 calc(var(--h)*-.55);background:radial-gradient(ellipse,rgba(40,66,50,.5),rgba(40,66,50,0) 70%)}
   .ct{--u:calc(var(--h)/560);left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%)}
   section{max-width:620px;margin:0 auto;padding:48px 30px}
+  .side{width:min(300px,24vw)}
+  .side.r{right:-4vw}
+  .side.l{left:-4vw}
   .script{font-size:3.6rem}
   .inv .nm{font-size:4.8rem}
   .inv .l1,.inv .l2,.inv .l3{font-size:1.35rem}
@@ -289,7 +318,7 @@ box-shadow:inset 0 0 0 4px rgba(120,88,30,.55),inset 0 0 0 5px rgba(255,240,200,
   <div class="glow" aria-hidden="true"></div>
   <div class="ct">
     <div class="k">MIS XV AÑOS</div>
-    <h1 class="nm gold" style="margin-bottom:0;font-weight:400">Luceli</h1>
+    <h1 class="nm gold" style="font-weight:400">Luceli</h1>
     <div class="ln">FRAUSTO</div>
     <svg class="dv" viewBox="0 0 120 14" fill="none" stroke="#C9A24F" stroke-width="1.1" aria-hidden="true"><path d="M4 7H48M72 7H116"/><path d="M60 1L65 7L60 13L55 7Z" fill="#C9A24F"/></svg>
     <div class="d1" data-i="coverDate">SATURDAY · NOVEMBER 20 · 2027</div>
@@ -305,7 +334,7 @@ box-shadow:inset 0 0 0 4px rgba(120,88,30,.55),inset 0 0 0 5px rgba(255,240,200,
 </section>
 
 <section class="inv">
-  <svg class="dv" viewBox="0 0 120 14" width="104" height="14" fill="none" stroke="#C9A24F" stroke-width="1.1" aria-hidden="true" style="margin-bottom:22px"><path d="M4 7H48M72 7H116"/><path d="M60 1L65 7L60 13L55 7Z" fill="#C9A24F"/></svg>
+  <img class="pline" src="pearl-line.svg" width="240" height="26" alt="">
   <p class="l1" data-i="inv1"></p>
   <p class="hosts" data-i="hosts"></p>
   <p class="l2" data-i="inv2"></p>
@@ -314,13 +343,24 @@ box-shadow:inset 0 0 0 4px rgba(120,88,30,.55),inset 0 0 0 5px rgba(255,240,200,
   <p class="l3" data-i="inv3"></p>
 </section>
 
+<img class="side r" style="top:13%" src="bouquet-tr.svg" alt="">
+<img class="side l" style="top:27%" src="bouquet-tr.svg" alt="">
+<img class="side r" style="top:44%" src="bouquet-bl.svg" alt="">
+<img class="side l" style="top:61%" src="bouquet-bl.svg" alt="">
+<img class="side r" style="top:77%" src="bouquet-tr.svg" alt="">
+<img class="side l" style="top:91%" src="bouquet-tr.svg" alt="">
 <section class="photo">
-  <div class="arch"><div class="in" id="photoMain"></div></div>
+  <div class="pframe"><div class="in" id="photoMain"></div><img class="pf" src="pearl-frame.svg" width="300" height="420" alt=""><img class="pfl tl" src="bouquet-tr.svg" alt=""><img class="pfl br" src="bouquet-bl.svg" alt=""></div>
   <div class="gal" id="gallery"></div>
 </section>
 
 <section>
   <h2 class="script gold" data-i="detTitle"></h2>
+  <div class="arbor">
+  <img class="crown" src="arbor-crown.svg" width="400" height="330" alt="">
+  <img class="abq tl" src="bouquet-tr.svg" alt=""><img class="abq tr" src="bouquet-tr.svg" alt="">
+  <div class="acap"></div>
+  <div class="abody">
   <div class="det">
     <div class="it"><div class="kicker" data-i="lDate"></div><div class="v" id="vDate"></div></div>
     <div class="it"><div class="kicker" data-i="lTime"></div><div class="v">5:00 PM</div></div>
@@ -331,6 +371,9 @@ box-shadow:inset 0 0 0 4px rgba(120,88,30,.55),inset 0 0 0 5px rgba(255,240,200,
     <a class="ghost" id="mapGoogle" target="_blank" rel="noopener" data-i="mapGoogle"></a>
     <a class="ghost" id="mapApple" target="_blank" rel="noopener" data-i="mapApple"></a>
   </div>
+  </div>
+  <img class="abq bl" src="bouquet-bl.svg" alt=""><img class="abq br" src="bouquet-bl.svg" alt="">
+  </div>
   <div class="kicker" style="margin-top:26px" data-i="addcal"></div>
   <div class="btns" style="margin-top:10px">
     <a class="ghost" id="calIcs" data-i="calApple"></a>
@@ -339,6 +382,7 @@ box-shadow:inset 0 0 0 4px rgba(120,88,30,.55),inset 0 0 0 5px rgba(255,240,200,
 </section>
 
 <section class="rsvp" id="rsvp">
+  <img class="pline" src="pearl-line.svg" width="240" height="26" alt="">
   <h2 class="script gold" data-i="rsvpTitle"></h2>
   <p class="by" id="rsvpBy"></p>
   <div class="card">
